@@ -2,9 +2,9 @@
 
 **Research and compare stocks, screen for potentially undervalued companies, and review your own portfolio with Claude.** ValuEdge brings **stock valuation, DCF/fair-value estimates, margin of safety, fundamental analysis, daily technical indicators, and portfolio tracking** to supported Claude workflows using its remote Model Context Protocol (MCP) connector and task-focused Claude Skills. It does not execute brokerage trades.
 
-**Connect:** [ValuEdge in Claude Directory](https://claude.ai/directory/valuedge) · [Setup and account connection](https://valuedge.app/connect?utm_source=github&utm_medium=readme&utm_campaign=mcp_discovery&utm_content=valuedge-claude-plugin) · [Full MCP documentation](https://github.com/kkfir13/valuedge-mcp)
+**Connect:** [ValuEdge in Claude Directory](https://claude.ai/directory/valuedge) · [Setup and account connection](https://valuedge.app/connect) · [Full MCP documentation](https://github.com/valuedge-app/valuedge-mcp)
 
-## Example prompts: what can ValuEdge do in Claude?
+## Example prompts
 
 | Intent | Example | Skills / MCP tools |
 | --- | --- | --- |
@@ -25,7 +25,7 @@
 
 ## Screening modes and Quant context
 
-The connected screener supports US valuation requests, independent US fundamental screening, and supported international exchanges or `GLOBAL`. Fundamental and international modes require an eligible Lite, Premium or Unlimited account; Free and signup Trial retain the existing US allowance. These modes have different coverage and result limits. [Review the screening modes](https://valuedge.app/connect/stock-screener-mcp#screening-modes).
+The connected screener supports US valuation requests, independent US fundamental screening, and supported international exchanges or `GLOBAL`. Availability depends on the connected account and the access reported by the tool. These modes have different coverage and result limits. [Review the screening modes](https://valuedge.app/connect/stock-screener-mcp#screening-modes).
 
 Eligible, supported research responses can include **ValuEdge Quant** scores for **Safety, Quality, Value, Growth and Momentum**, plus a weighted **Opportunity Score**. Include the returned score date and coverage; missing scores are unavailable evidence, not zero. This context can accompany supported valuation, fundamental, technical and comparison responses, and eligible screening, portfolio or watchlist rows. Availability depends on the response, security and account.
 
@@ -37,6 +37,20 @@ Backtests use daily price history in the existing Research Lab. Review strategy 
 2. Connect the existing **ValuEdge — Stock Research & Portfolio Analysis** connector when prompted.
 3. Sign in to your own ValuEdge account using the normal OAuth flow **only** when using account-scoped or metered research tools. An eligible plan and available research allowance may be required. Do not share API keys or passwords.
 4. Ask natural-language research questions or invoke one of the eight skills.
+
+## Try a portfolio check using supplied figures
+
+In a fictional 100,000 portfolio, 70,000 has valuation coverage. Suppose those covered holdings have a modeled value of 84,000. The modeled difference is 20% of the covered market value. Report the 30,000 coverage gap separately. No estimate for the full portfolio follows from that calculation. Check currency, valuation dates and duplicated fund exposure before drawing a conclusion.
+
+## What leaves Claude
+
+The worked example needs no network request. For a connected task Claude uses the ValuEdge servers listed here.
+
+The ValuEdge connection receives the fields required for the requested task, such as instruments, filters, dates, portfolio or watchlist identifiers and explicitly confirmed record changes. It returns available research, account records or operation results. Connected writes can change saved data and can have permanent effects. The permissions section lists these operations.
+
+- valuedge · https://valuedge.app/mcp
+
+Use Claude’s normal sign-in and permission prompts for protected data. Keep personal identifiers and credentials out of prompts. No local program, hook, background task or remote instruction loader ships with these skills. The skills never submit feedback automatically. If a connection is unavailable, the user can still work through an example in the conversation.
 
 ## Connected tool permissions
 
